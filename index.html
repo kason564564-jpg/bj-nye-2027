@@ -1,0 +1,477 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="北京跨年手账" />
+  <meta name="theme-color" content="#A93023" />
+  <title>北京跨年 4天3晚手账 · 2026/27</title>
+  <style>
+    :root {
+      --paper: #F6F1E7;
+      --card: #FFFDF9;
+      --card-soft: #FAF5EC;
+      --ink: #1F1915;
+      --ink-2: #4A4036;
+      --muted: #847667;
+      --line: #E7DCCB;
+      --red: #B5382A;
+      --red-soft: #FBEEEC;
+      --gold: #B3741A;
+      --gold-soft: #FCF3E3;
+      --jade: #246A4D;
+      --jade-soft: #E9F4EE;
+      --shadow: 0 8px 24px rgba(58, 38, 18, 0.06);
+      --r: 18px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; background: #ECE5D8; color: var(--ink); font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif; font-size: 15px; line-height: 1.55; }
+    .app { max-width: 440px; min-height: 100vh; margin: 0 auto; background: var(--paper); padding-bottom: calc(88px + env(safe-area-inset-bottom)); position: relative; box-shadow: 0 0 40px rgba(40, 26, 12, 0.08); }
+    .serif { font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif; }
+    .hero { background: linear-gradient(145deg, #A93023 0%, #862219 100%); color: #FFF9F0; padding: 20px 18px 18px; border-bottom-left-radius: 26px; border-bottom-right-radius: 26px; box-shadow: 0 10px 26px rgba(134, 34, 25, 0.22); }
+    .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .pill-light { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: rgba(255, 249, 240, 0.16); border: 1px solid rgba(255, 249, 240, 0.26); }
+    .hero h1 { margin: 0 0 6px; font-size: 22px; letter-spacing: 0.5px; line-height: 1.28; }
+    .hero-sub { margin: 0; font-size: 13px; color: rgba(255, 246, 234, 0.88); }
+    .hero-bar { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255, 246, 234, 0.2); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .hero-stat { font-size: 13px; font-weight: 500; color: #FFE8C2; }
+    .btn-export { border: 0; background: #FFF8EC; color: #8E241A; font-size: 13px; font-weight: 700; padding: 8px 14px; border-radius: 999px; cursor: pointer; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12); }
+    .btn-export:active { transform: scale(0.97); }
+    .wrap { padding: 14px 14px 0; }
+    .seg-row { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 6px; scrollbar-width: none; }
+    .seg-row::-webkit-scrollbar { display: none; }
+    .seg { flex: 0 0 auto; border: 1px solid var(--line); background: var(--card); color: var(--ink-2); font-size: 13px; font-weight: 600; padding: 9px 14px; border-radius: 14px; cursor: pointer; transition: all 0.15s; }
+    .seg.on { background: var(--red); border-color: var(--red); color: #FFF9F2; box-shadow: 0 4px 12px rgba(181, 56, 42, 0.24); }
+    .day-banner { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 15px 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
+    .day-banner-top { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-bottom: 8px; }
+    .day-title { font-size: 17px; font-weight: 700; color: var(--ink); margin: 0; }
+    .stay-tag { font-size: 12px; font-weight: 600; color: var(--gold); background: var(--gold-soft); padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+    .day-desc { margin: 0; font-size: 13.5px; color: var(--ink-2); }
+    .node { position: relative; padding-left: 20px; margin-bottom: 14px; }
+    .node::before { content: ""; position: absolute; left: 6px; top: 18px; bottom: -18px; width: 2px; background: #E3D6C3; }
+    .node:last-child::before { display: none; }
+    .dot { position: absolute; left: 1px; top: 18px; width: 12px; height: 12px; border-radius: 50%; background: var(--red); border: 2px solid var(--paper); box-shadow: 0 0 0 2px rgba(181, 56, 42, 0.2); }
+    .dot.meal { background: var(--gold); box-shadow: 0 0 0 2px rgba(179, 116, 26, 0.22); }
+    .step-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 15px; box-shadow: var(--shadow); cursor: pointer; }
+    .step-card:active { background: var(--card-soft); }
+    .step-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+    .time-txt { font-size: 12.5px; font-weight: 700; color: var(--red); letter-spacing: 0.3px; }
+    .more-cue { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .step-h { font-size: 16px; font-weight: 700; color: var(--ink); margin: 0 0 5px; line-height: 1.35; }
+    .step-brief { font-size: 13.5px; color: var(--ink-2); margin: 0; }
+    .meal-slot { background: var(--card); border: 1px solid #E6D7BE; border-radius: var(--r); padding: 14px 0 14px; box-shadow: var(--shadow); overflow: hidden; }
+    .meal-head { padding: 0 15px 10px; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .meal-time { font-size: 12.5px; font-weight: 700; color: var(--gold); }
+    .meal-h { font-size: 16px; font-weight: 700; margin: 2px 0 2px; color: var(--ink); }
+    .meal-area { font-size: 12.5px; color: var(--muted); }
+    .swipe-hint { font-size: 11.5px; font-weight: 600; color: var(--gold); background: var(--gold-soft); padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+    .carousel { display: flex; gap: 11px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 15px 4px; scrollbar-width: none; }
+    .carousel::-webkit-scrollbar { display: none; }
+    .rcard { flex: 0 0 84%; scroll-snap-align: center; background: var(--card-soft); border: 1.5px solid var(--line); border-radius: 16px; padding: 13px 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 9px; }
+    .rcard.picked { background: #FFFDF8; border-color: var(--red); box-shadow: 0 6px 18px rgba(181, 56, 42, 0.12); }
+    .rcard.full { flex: none; width: 100%; }
+    .badges { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .bdg { font-size: 11.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px; }
+    .bdg-hot { background: var(--red-soft); color: var(--red); }
+    .bdg-dp { background: var(--gold-soft); color: #9A5E0E; }
+    .bdg-gd { background: var(--jade-soft); color: var(--jade); }
+    .bdg-dist { background: #EFE9DE; color: var(--ink-2); font-weight: 600; }
+    .r-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .r-name { font-size: 15.5px; font-weight: 700; color: var(--ink); line-height: 1.35; }
+    .r-price { font-size: 14px; font-weight: 700; color: var(--red); white-space: nowrap; }
+    .r-open { font-size: 12.5px; color: var(--muted); }
+    .r-dish { font-size: 13px; color: var(--ink-2); background: var(--card); border: 1px dashed #E1D5C2; border-radius: 10px; padding: 7px 9px; }
+    .r-note { font-size: 12.5px; color: var(--muted); margin: 0; }
+    .r-actions { display: flex; gap: 8px; padding-top: 2px; }
+    .btn { flex: 1; min-height: 42px; border-radius: 12px; font-size: 13.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--red); border-color: var(--red); color: #FFF9F0; }
+    .btn-picked { background: var(--jade); border-color: var(--jade); color: #FFFDF9; }
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 15px 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
+    .panel-h { font-size: 15.5px; font-weight: 700; margin: 0 0 10px; display: flex; align-items: center; justify-content: space-between; }
+    .warn-box { background: var(--red-soft); border: 1px solid #F0C6C0; border-radius: 14px; padding: 12px 14px; font-size: 13px; color: #7C2218; margin-bottom: 12px; }
+    .chk-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid #EFE7DA; font-size: 14px; cursor: pointer; }
+    .chk-item:last-child { border-bottom: 0; }
+    .chk-item input { width: 20px; height: 20px; accent-color: var(--red); margin-top: 1px; flex-shrink: 0; }
+    .chk-done { text-decoration: line-through; color: var(--muted); }
+    .bottom-nav { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: 440px; background: rgba(255, 253, 249, 0.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, 1fr); padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); z-index: 40; }
+    .nav-btn { border: 0; background: transparent; color: var(--muted); font-size: 12px; font-weight: 600; padding: 6px 0; border-radius: 12px; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
+    .nav-btn.on { color: var(--red); background: var(--red-soft); }
+    .nav-ico { font-size: 18px; line-height: 1; }
+    .sheet-mask { position: fixed; inset: 0; background: rgba(24, 17, 12, 0.48); z-index: 60; opacity: 0; pointer-events: none; transition: opacity 0.2s; display: flex; align-items: flex-end; justify-content: center; }
+    .sheet-mask.open { opacity: 1; pointer-events: auto; }
+    .sheet { width: 100%; max-width: 440px; max-height: 82vh; overflow-y: auto; background: var(--card); border-top-left-radius: 24px; border-top-right-radius: 24px; padding: 12px 18px calc(22px + env(safe-area-inset-bottom)); transform: translateY(100%); transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .sheet-mask.open .sheet { transform: translateY(0); }
+    .sheet-bar { width: 40px; height: 4px; border-radius: 99px; background: #D9CCBA; margin: 0 auto 14px; }
+    .sheet-h { font-size: 18px; font-weight: 700; margin: 0 0 6px; }
+    .sheet-list { margin: 10px 0 16px; padding-left: 18px; color: var(--ink-2); font-size: 14px; }
+    .sheet-list li { margin-bottom: 8px; }
+    .toast { position: fixed; left: 50%; bottom: calc(86px + env(safe-area-inset-bottom)); transform: translate(-50%, 10px); max-width: 340px; width: 88%; background: #221C18; color: #FFF9F0; font-size: 13px; font-weight: 600; text-align: center; padding: 11px 14px; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28); opacity: 0; pointer-events: none; transition: all 0.2s; z-index: 90; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="pill-light">大众点评 + 高德 实测核验</span>
+        <span class="pill-light">寒潮北风 · 日落 16:57</span>
+      </div>
+      <h1 class="serif">北京跨年 · 4天3晚随身手账</h1>
+      <p class="hero-sub">GY7101(贵阳T2→大兴) ⇄ CA4166(首都T3→贵阳T3)</p>
+      <div class="hero-bar">
+        <span id="heroStat" class="hero-stat">已选 0 / 9 顿餐厅</span>
+        <button id="exportBtn" class="btn-export">导出菜单发微信</button>
+      </div>
+    </header>
+
+    <main id="appView" class="wrap"></main>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn on" data-nav="trip"><span class="nav-ico">🗓️</span><span>每日行程</span></button>
+      <button class="nav-btn" data-nav="food"><span class="nav-ico">🥢</span><span>美食总库</span></button>
+      <button class="nav-btn" data-nav="check"><span class="nav-ico">✅</span><span>出发清单</span></button>
+    </nav>
+  </div>
+
+  <div id="sheetMask" class="sheet-mask">
+    <div class="sheet" id="sheetBody"></div>
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const MEALS = [
+      { id: "m1", day: "d1", slot: "D1 12/30 晚餐", time: "20:00 闭园后", area: "环球城市大道（最晚 20:30 前入座）", tip: "原囍凤楼已闭店改粤味坊；阿甘虾北京站查无门店，已全部换实测在营店。", items: [
+        { n: "酷巧·巧克力商店和美味盛宴厨房", tag: "通州西餐第4", dp: "4.6", gd: "4.4", dist: "大道104m", p: "¥149", open: "11:00-21:30", cat: "西餐", dish: "脆香巧克力鸡翅 · 5倍巧克力奶昔 · 照烧牛肋排汉堡", note: "蒸汽朋克颜值顶，情侣打卡首选，20:00出园直奔。" },
+        { n: "全聚德(环球城市大道店)", tag: "梨园烤鸭第2", dp: "3.8", gd: "4.4", dist: "大道<100m", p: "¥136", open: "09:30-22:00", cat: "烤鸭", dish: "精品烤鸭 · 芥末鸭掌 · 鸭汤馄饨 · 老北京炸酱面", note: "营业到22点充裕；点评提示上菜偏慢、鸭架加工约¥45。" },
+        { n: "穿越·外婆家(北京环球城市大道店)", tag: "江浙菜销量第2", dp: "3.9", gd: "4.2", dist: "大道<100m", p: "¥116", open: "09:30-21:30", cat: "中餐", dish: "海鲜毛血旺 · 海胆石锅豆腐 · 腊笋烧肉配酒酿馒头", note: "热菜下饭、贵州胃爱吃的毛血旺也有，21:30打烊早进。" },
+        { n: "霓虹街市-东南亚美食", tag: "高性价比快手", dp: "3.8", gd: "4.1", dist: "大道<100m", p: "¥71", open: "11:00-21:30", cat: "东南亚", dish: "干锅鸡翅虾 · 麻辣烫 · 鸡肉沙爹 · 海鲜叻沙面", note: "多档口扫码出餐飞快，玩累不想久等直接冲。" },
+        { n: "粤味坊(环球城市大道店)", tag: "通州粤菜第1", dp: "3.9", gd: "4.0", dist: "大道<100m", p: "¥61", open: "11:00-22:00", cat: "粤菜", dish: "鲜番茄牛肉滑蛋饭 · 干炒牛河 · 凤城咕咾肉", note: "原囍凤楼重开粤菜馆；点评提醒20:30后部分菜会售罄。" }
+      ]},
+      { id: "m2", day: "d2", slot: "D2 12/31 午餐", time: "11:00 错峰开吃", area: "北京环球影城园内", tip: "早享08:00入园刷完室外大项，11:00刚好抢头波免长队。", items: [
+        { n: "哈蒙德餐厅", tag: "通州西餐第1", dp: "4.7", gd: "4.5", dist: "侏罗纪区内", p: "¥164", open: "11:00-19:00", cat: "西餐", dish: "哈蒙德汉堡 · 黑松露奶油牛肉意面 · 蒜香烤猪肋排 · 恐龙蛋", note: "全园双平台口碑第1名！11:00准点开门最稳。" },
+        { n: "落霞餐厅", tag: "特色菜好评第4", dp: "4.3", gd: "4.2", dist: "好莱坞区内", p: "¥159", open: "11:30-19:30", cat: "中餐", dish: "水煮牛肉 · 彩虹虾饺 · 蟹黄拌面 · 黑金恶霸汉堡", note: "园内中式热菜首选，注意11:30才开门。" },
+        { n: "三把扫帚", tag: "哈利波特顶流", dp: "4.1", gd: "4.6", dist: "哈利波特区", p: "¥140", open: "10:30-19:30", cat: "西餐", dish: "烤鸡排骨拼盘 · 黄油啤酒气泡水版 · 土豆炖牛肉", note: "10:30就开，午高峰排队巨长，务必11点前冲。" },
+        { n: "平先生面馆", tag: "粉面人气第2", dp: "3.8", gd: "4.4", dist: "功夫熊猫全室内", p: "¥78", open: "10:30-20:00", cat: "面食", dish: "四川担担面 · 牛肉拉面 · 五香鸭腿油泼辣子刀削面", note: "全室内暖气超足，热汤面抗寒+性价比之王。" }
+      ]},
+      { id: "m3", day: "d2", slot: "D2 12/31 跨年夜正餐", time: "18:45–20:15", area: "全季·王府井西街9号周边（步行/短途）", tip: "烤鸭+铜锅+炙子烤肉全齐！16:45离环球车上先查排队或致电。", items: [
+        { n: "四季民福烤鸭店(王府井东安门店)", tag: "烤鸭口味榜", dp: "4.8", gd: "4.7", dist: "距全季254m", p: "¥161", open: "10:30-21:30", cat: "烤鸭", dish: "酥香嫩烤鸭 · 巧拌豆苗 · 精品贝勒烤肉 · 蜜汁酥皮虾", note: "下楼步行3分钟即到！跨年夜必早取号（备选572m灯市口店4.8/高德4.9）。" },
+        { n: "王府海堂 HAITANG·烤鸭(王府中环店)", tag: "东城烤鸭第1", dp: "4.8", gd: "4.6", dist: "距全季109m", p: "¥295", open: "17:00-21:30", cat: "烤鸭", dish: "海堂片皮鸭宝盒 · 黑松露龙虾焖面 · 酥皮雪山包", note: "距酒店109米！跨年夜仪式感天花板，务必提前电话订座。" },
+        { n: "烤肉刘·清真老北京炙子烤肉(灯市口店)", tag: "高分炙子烤肉", dp: "4.6", gd: "4.6", dist: "距全季882m", p: "¥97", open: "10:00-02:00", cat: "炙子", dish: "酸菜鲜羊肉 · 招牌酸菜牛肉 · 沙葱牛肋条 · 炸窝头臭豆腐", note: "步行10分钟，双平台4.6分且开到凌晨2点（253m王府井店可预订）。" },
+        { n: "南门涮肉(东单店)", tag: "王府井火锅第1", dp: "4.8", gd: "4.7", dist: "距全季1.3km", p: "¥116", open: "10:30-22:30", cat: "铜锅", dish: "秘制芝麻酱 · 鲜羊上脑 · 鲜切元宝肉 · 自制烧饼", note: "打车5分钟，点评高赞提示提前电话排号（近距备选182m聚宝源4.4/高德4.6）。" },
+        { n: "四季民福烤鸭店(王府井灯市口店)", tag: "高德4.9分神店", dp: "4.8", gd: "4.9", dist: "距全季572m", p: "¥155", open: "10:30-21:30", cat: "烤鸭", dish: "酥香嫩烤鸭 · 贝勒烤肉 · 宫廷杏仁豆腐 · 干炸小丸子", note: "东安门店队太长直接走7分钟分流这家，服务稳。" }
+      ]},
+      { id: "m4", day: "d2", slot: "D2 12/31 跨年宵夜(可选)", time: "22:30–02:00+", area: "王府井 / 簋街（均核实跨夜营业）", tip: "八爷涮肉23点打烊已剔除；灯市口烤肉刘也开到02:00可就近吃。", items: [
+        { n: "胡大饭馆 24h(簋街总店)", tag: "2026必吃榜", dp: "4.8", gd: "4.7", dist: "距全季3.2km", p: "¥135", open: "24小时营业", cat: "宵夜", dish: "麻辣小龙虾 · 蒜蓉小龙虾 · 馋嘴牛蛙 · 香辣猪蹄 · 疙瘩汤", note: "跨年宵夜顶流！打车10分钟直奔，做好等位心理准备。" },
+        { n: "海底捞火锅(王府井银泰in88店)", tag: "高德4.9分", dp: "4.8", gd: "4.9", dist: "距全季420m", p: "¥120", open: "10:00-04:00", cat: "火锅", dish: "招牌虾滑 · 捞派肥牛 · 脆毛肚 · 鲜鸭血 · 番茄锅", note: "步行5分钟！零下吹完跨年风最稳暖锅，提前小程序排号。" },
+        { n: "花家怡园(四合院总店)", tag: "2026必吃榜", dp: "4.8", gd: "4.1", dist: "距全季3.2km", p: "¥158", open: "17:00-02:00", cat: "京菜", dish: "雍正烤鸭 · 花家白菜 · 怡园霸王鸡 · 麻辣小龙虾", note: "簋街古香四合院吃京味夜宵，节假日热门建议早到。" },
+        { n: "锦州烧烤.鲜肉碳烤(簋街店)", tag: "支持可预订", dp: "3.9", gd: "暂无独立分", dist: "北新桥头条39号", p: "¥87", open: "14:00-03:00", cat: "烧烤", dish: "蒜蓉烤生蚝 · 鲜肉碳烤串 · 现磨鸡蛋肠粉", note: "紧邻胡大/花家怡园，点评明确标「可预订」，想撸串喝啤酒首选。" }
+      ]},
+      { id: "m5", day: "d3", slot: "D3 01/01 天坛午餐", time: "11:20–13:00", area: "天坛南门/西门周边（铜锅+炙子+京菜）", tip: "进天坛北门前可顺路150m打卡尹三豆汁(05:30开)；南门涮肉须线下取号！", items: [
+        { n: "南门涮肉(天坛南门店)", tag: "2026必吃榜", dp: "4.7", gd: "4.4", dist: "出南门<100m", p: "¥101", open: "10:00-22:30", cat: "铜锅", dish: "秘制麻酱 · 鲜羊肉 · 鲜切元宝肉 · 糖蒜 · 自制烧饼", note: "南门涮肉发源总店！实测不可线上取号，务必11:10前到门口拿纸号。" },
+        { n: "佟爷·老北京炙子烤肉(天坛南门店)", tag: "烤肉人气第4", dp: "4.7", gd: "4.6", dist: "距南门1.0km", p: "¥102", open: "10:30-02:00", cat: "炙子", dish: "手切鲜牛肉 · 手切牛肋条 · 沙葱羊肉 · 炸窝头配臭豆腐", note: "双平台高分炙子烤肉！店员全程帮烤不熏手，吃完顺路打车去颐和园。" },
+        { n: "刘记炙子烤肉(虎坊桥店)", tag: "2026必吃榜", dp: "4.4", gd: "4.4", dist: "距南门2.8km", p: "¥111", open: "11:00-22:30", cat: "炙子", dish: "烤牛肉 · 烤酸菜 · 烤羊肉 · 烤鱼豆腐 · 炸窝头臭豆腐", note: "2026必吃榜老牌神店！打车10分钟，午高峰常需早到排队。" },
+        { n: "烤肉刘·清真老北京炙子烤肉(天坛.前门创始总店)", tag: "炙子销量第2", dp: "4.3", gd: "4.5", dist: "距南门1.9km", p: "¥90", open: "10:00-24:00", cat: "炙子", dish: "老北京炙子烤肉 · 招牌羊肉酸菜 · 鲜羊上脑 · 烤鲜牛肉", note: "非遗创始总店，店员全程帮烤，人均90性价比极高。" },
+        { n: "天坛福宴·烤鸭·铜锅涮肉·古装下午茶", tag: "天坛环境第1", dp: "4.4", gd: "4.6", dist: "天坛西门内300m", p: "¥106", open: "10:30-21:00", cat: "京菜", dish: "宫廷酥不腻烤鸭 · 炙子烤羊肉 · 红梅妃子笑甜品 · 麻酱糖饼", note: "就在天坛园内！不想出园吹风找馆子直接园内吃齐京味。" }
+      ]},
+      { id: "m6", day: "d3", slot: "D3 01/01 颐和园晚餐", time: "16:45–18:30", area: "新建宫门打车5–12分 → 西苑/畅春园/中关村", tip: "16:35看完金光立刻打车过去，刚开餐/抢头波最不排队，吃完4号线回全季。", items: [
+        { n: "德华聚宝·老北京铜锅涮肉(西苑颐和园店)", tag: "颐和园火锅第2", dp: "4.7", gd: "4.6", dist: "距新建宫门1.2km", p: "¥94", open: "11:00-21:30", cat: "铜锅", dish: "手切鲜羊肉 · 秘制麻酱 · 上脑肥牛 · 虾滑 · 芝麻烧饼", note: "就在西苑C1口龙湖星悦荟1层！离新建宫门最近的高分铜锅。" },
+        { n: "北华涮肉(畅春园店)", tag: "回头客榜第1", dp: "4.7", gd: "4.6", dist: "距新建宫门2.0km", p: "¥65", open: "11:00-23:30", cat: "铜锅", dish: "手切鲜羊腿肉 · 锡盟高钙羊肉 · 鲜切牛百叶 · 清水大铜锅", note: "三十年口碑老店，性价比炸裂，冻完昆明湖吃炭火铜锅绝配。" },
+        { n: "小吊梨汤·北京菜·烤鸭(畅春园店)", tag: "颐和园好评第2", dp: "4.6", gd: "4.6", dist: "距新建宫门2.1km", p: "¥92", open: "10:30-21:30", cat: "京菜", dish: "古法小吊梨汤 · 金奖茉莉烤鸭 · 梨球果仁虾 · 铜锅酸菜软骨", note: "中午若吃了涮肉，晚上强烈换这家喝热梨汤！菜单也有炙子烤肉。" },
+        { n: "聚宝源铜锅涮肉·烤串(颐和园店)", tag: "海淀火锅第1", dp: "4.8", gd: "4.7", dist: "距新建宫门2.4km", p: "¥108", open: "11:00-23:00", cat: "铜锅", dish: "京城飘雪 · 小三岔 · 鲜切羊上脑 · 山泉水大锅 · 烤串", note: "双平台4.8/4.7超高分！海淀销量第1，点评提示提前订座。" },
+        { n: "羲和雅苑•北京烤鸭(四合院中关村店)", tag: "2026必吃榜", dp: "4.4", gd: "4.6", dist: "距新建宫门2.7km", p: "¥143", open: "16:30-21:30", cat: "烤鸭", dish: "羲和烤鸭 · 张氏狮子头 · 宫爆虾球 · 海胆豆腐 · 青梅小排", note: "2026必吃榜四合院！16:30刚开晚市，16:45到店刚好免排队。" }
+      ]},
+      { id: "m7", day: "d4", slot: "D4 01/02 扎实早午餐", time: "09:45–10:40", area: "全季 → 东华门沿线（已核实08:00前开门）", tip: "避坑：紫光园/添好运10:30开、河沿锡拉胡同必吃榜店10:00开；下面5家08:00前均已开门！", items: [
+        { n: "河沿肉饼Beijing Pie(东华门店)", tag: "08:00开 · 东华门旁", dp: "3.7", gd: "4.5", dist: "距全季418m", p: "¥54", open: "08:00-21:30", cat: "京菜", dish: "牛肉大葱饼 · 猪肉大葱饼 · 宫保鸡丁 · 小米粥/疙瘩汤", note: "吃完直接走去东华门进故宫！(若10:00吃且手脚快，330m锡拉胡同必吃榜店4.6/高德5.0分10点开)" },
+        { n: "南城香·饭香串香馄饨香(王府井店)", tag: "06:00开 · 极速出餐", dp: "3.9", gd: "4.4", dist: "距全季268m", p: "¥25", open: "06:00-22:00", cat: "早午", dish: "虾仁大馄饨 · 全家福大馄饨 · 蛋奶油条 · 安格斯肥牛饭", note: "下楼步行3分钟，热汤馄饨+热饭顶饱，最稳妥不耽误11点入宫。" },
+        { n: "宏状元现熬粥·京味菜(王府井店)", tag: "京菜好评第6", dp: "4.2", gd: "3.6", dist: "距全季707m", p: "¥42", open: "06:00-21:30", cat: "京菜", dish: "状元皮蛋瘦肉粥 · 五黑粥 · 酱香牛肉饼 · 炒合菜 · 麻酱糖饼", note: "06:00开门！现熬热粥配热饼热菜，冬天吃着全身发暖。" },
+        { n: "张记包子铺·京菜小馆 (喜悦店)", tag: "05:30开 · 可预订", dp: "3.9", gd: "4.2", dist: "距全季459m", p: "¥18", open: "05:30-22:30", cat: "早午", dish: "三鲜虾仁包 · 猪肉大葱包 · 老北京炒肝 · 小米粥", note: "点评明确标「可预订」，热气腾腾现蒸大包配粥性价比无敌。" },
+        { n: "护国寺小吃(王府井·东单店)", tag: "小吃热门第1", dp: "3.6", gd: "4.5", dist: "距全季833m", p: "¥27", open: "06:00-21:00", cat: "小吃", dish: "门钉肉饼 · 老北京面茶 · 驴打滚 · 豌豆黄 · 羊杂汤", note: "06:00开门，老北京传统小吃全套一次尝，图顺路方便。" }
+      ]},
+      { id: "m8", day: "d4", slot: "D4 01/02 30分钟暖身垫餐", time: "15:15–15:45", area: "故宫神武门 → 景山前街（上景山前）", tip: "实测避坑：故宫角楼咖啡当前「暂停营业」！下面4家均在营、不误日落。", items: [
+        { n: "澄茶(景山公园店)", tag: "出神武门142m最快", dp: "3.8", gd: "3.8", dist: "距神武门142m", p: "¥31", open: "09:00-18:00", cat: "热饮简餐", dish: "爆汁烤肠/热狗 · 热巧克力 · 小吊梨汤 · 简餐热米饭", note: "就在景山南门入口内右转10米，取餐极快，买完热饮直接上山！" },
+        { n: "CLOUD 云朵咖啡&早午餐(故宫角楼店)", tag: "高德4.6 · 咖啡第1", dp: "4.4", gd: "4.6", dist: "距神武门608m", p: "¥36", open: "09:00-19:30", cat: "咖啡简餐", dish: "云朵摩卡 · 拿铁 · 提拉米苏 · 牛肉芝士汉堡", note: "替代暂停营业的角楼咖啡！五四大街33号，暖手咖啡+热汉堡回血。" },
+        { n: "大海碗·炸酱面·烤鸭·京菜(故宫店)", tag: "高德4.5 · 热面快吃", dp: "3.9", gd: "4.5", dist: "距神武门614m", p: "¥60", open: "10:30-21:30", cat: "京菜面", dish: "老北京炸酱面 · 小吊梨汤 · 老北京爆肚 · 乾隆白菜", note: "30分钟点一碗热炸酱面+热梨汤很合适，切记别点慢出餐烤鸭。" },
+        { n: "萬春金福下午茶(故宫店)", tag: "出宫前院内顺手买", dp: "热饮", gd: "院内", dist: "坤宁门东侧(宫内)", p: "¥38", open: "随故宫开放", cat: "热饮", dish: "故宫特色热拿铁 · 暖手热茶 · 宫廷点心", note: "注意在故宫院内！15:00出神武门前顺手买一杯端出宫，出去不能返回。" }
+      ]},
+      { id: "m9", day: "d4", slot: "D4 01/02 首都T3正式晚餐", time: "19:00–20:15", area: "首都机场 T3（严格区分安检前/安检后）", tip: "实测排除：和府/西贝点评未查到T3店，寻味港在国际T3-E。以下均为国内航班可吃！", items: [
+        { n: "喜家德虾仁水饺(机场T3店)", tag: "【安检前4F】饺子第1", dp: "4.3", gd: "4.0", dist: "T3 4层安检外", p: "¥45", open: "06:00-22:00", cat: "水饺", dish: "虾三鲜水饺 · 喜三鲜 · 西芹鲜肉 · 酱香牛肉", note: "T3实测最高分！明档现包现煮、价格近市区，托运完行李就能吃。" },
+        { n: "遇见小面(首都机场T3出发层店)", tag: "【安检前5F】贵州胃冲", dp: "3.8", gd: "4.2", dist: "T3-C 5层安检外", p: "¥37", open: "06:00-22:00", cat: "川渝面", dish: "红碗豌杂面 · 老麻抄手 · 麻辣小面 · 锅巴土豆", note: "4楼值机柜台旁步梯上5楼！冻一天来碗热辣豌杂面回贵州超爽。" },
+        { n: "马兰拉面(T3甄选店)", tag: "【安检后C14口】面第1", dp: "3.8", gd: "3.9", dist: "安检后C14登机口旁", p: "¥45", open: "05:00-21:00", cat: "拉面", dish: "金牌牛肉拉面 · 红烧牛腩面 · 排骨红烧肉", note: "过完安检最从容的热汤面！出餐快且有沙发区可放随身包。" },
+        { n: "EGG BOMB(首都机场T3店)", tag: "【安检后C08】高德4.2", dp: "3.5", gd: "4.2", dist: "安检后近C07/C08口", p: "¥49", open: "05:30-20:30", cat: "轻食", dish: "厚牛松露蛋 · 牛油果先生 · 安格斯牛肉蛋堡 · 都都包", note: "5分钟现烤可带上飞机吃！注意20:30打烊，务必20:00前买。" },
+        { n: "大海碗·老北京炸酱面(首都机场T3-店)", tag: "【安检后C34】可预订", dp: "3.7", gd: "3.7", dist: "安检后C34登机口旁", p: "¥51", open: "07:00-21:00", cat: "京味面", dish: "大海碗炸酱面 · 老汤牛肉面 · 乾隆白菜", note: "安检后离登机口近且点评标「可预订」，营业到21:00。" },
+        { n: "便宜坊(首都机场T3航站楼公共区店)", tag: "【安检前4F】可预订", dp: "3.6", gd: "3.6", dist: "T3 4楼公共区", p: "¥106", open: "06:00-22:00", cat: "烤鸭", dish: "北京烤鸭 · 老北京炸酱面 · 脆皮乳鸽", note: "想在离京前最后吃口焖炉烤鸭可选，须19:00前到并留足40分钟。" }
+      ]}
+    ];
+    const DAYS = {
+      d1: {
+        label: "D1 12/30", title: "周三 · 贵阳飞大兴 → 环球半日热身", stay: "住 · 北京环球影城大酒店",
+        desc: "冬季1.5日票首日13:00即入园！今晚一口气把飘雪+城堡灯光秀看完，给明晚腾出跨年时间。",
+        steps: [
+          { t: "06:50–08:30", h: "贵阳龙洞堡 T2【B02–B08人工柜台】值机", brief: "舱位限手机值机，早到06:50拿连座+办20kg托运", nav: "贵阳龙洞堡国际机场T2航站楼",
+            details: ["航班：多彩贵州 GY7101（08:30 贵阳T2 → 11:10 北京大兴PKX，近期30次100%准点）。", "航旅纵横提示您的舱位无法手机选座值机，12/29 15:00 可先去多彩贵州官方小程序复测；如仍锁死，12/30 必须 06:50 前到 T2 人工柜台排队拿连座。", "提醒：去程贵阳T2走、回程01/03 00:25落贵阳T3，直接打车往返机场别停私家车在T2！"] },
+          { t: "11:45–13:00", h: "落地大兴 → 直接打车赴环球大酒店", brief: "约60–90分钟(¥200–260)，省1小时黄金入园时间", nav: "北京环球影城大酒店",
+            details: ["11:10 落地大兴取 20kg 托运行李约 30 分钟，11:45 直接去 GTC 网约车或 2F 出租车点打车。", "不要坐地铁：换乘2次需约1h40m，拎箱折腾且白白浪费首日13:00入园时间。", "13:00 抵达前台办入住并【必录人脸激活次日早享1h权益】；1.5日票首日无早享，13:00直接进园。"] },
+          { t: "13:30–20:00", h: "下午刷室内项目 + 今晚看完飘雪与灯光秀", brief: "17:20起圣诞树飘雪 · 19:00起霍格沃茨灯光秀", nav: "北京环球影城主题公园",
+            details: ["下午先主刷室内暖和热门：哈利波特禁忌之旅、变形金刚火种源之战、小黄人闹翻天（未来水世界冬季暂停）。", "17:20–20:00 每20分钟星耀圣诞树亮灯+人工飘雪；19:00–20:00 每20分钟霍格沃茨城堡灯光秀。", "今晚看齐夜景，明天16:30就能从容撤园去市区跨年！"] },
+          { t: "20:00 后", mealId: "m1" }
+        ]
+      },
+      d2: {
+        label: "D2 12/31", title: "周四 · 环球早享 → 王府井 → 跨年夜", stay: "住 · 全季(王府井西街9号)",
+        desc: "08:00 专属通道冲大项，16:30 提早撤园躲开闭园大堵车！回全季换厚衣吃硬菜再跨年。",
+        steps: [
+          { t: "07:20–11:00", h: "退房寄箱大酒店 → 走专属通道08:00早享", brief: "趁人最少连刷霸天虎、侏罗纪大冒险、功夫熊猫", nav: "北京环球影城大酒店",
+            details: ["07:20 退房把箱子存大酒店礼宾部，轻装走大酒店东侧【住客专属早享通道】提前1小时入园。", "一早趁人少先把室外刺激项和热门项目刷完，11:00 准点错峰吃午饭。"] },
+          { t: "11:00 错峰", mealId: "m2" },
+          { t: "16:30–18:30", h: "取箱转场「全季·王府井西街9号」", brief: "打车约50–70分钟，办入住暖身充电换防风装", nav: "全季酒店(北京天安门王府井店)",
+            details: ["16:30 提早离园，完美避开 20:00 闭园返城大堵车（环球常规20:00闭园无零点活动，进园前看App复核）。", "18:30 前办好全季入住、穿齐帽子+围巾+触屏手套+暖宝宝，给手机充电宝补满电。"] },
+          { t: "18:45–20:15", mealId: "m3" },
+          { t: "21:30–00:30", h: "12/31 跨年夜倒数（下方三套实测方案任切）", brief: "已剔除售罄798·79罐/国大 & 辟谣无倒计时的欢乐谷", nav: "798艺术区中心广场",
+            details: ["小红书12月下旬实测避雷：王府井无活动且商场22点打烊；三里屯/蓝港多年无官方零点倒数；欢乐谷12/28评论区实锤22点闭园无倒数；首钢园停车瘫痪劝退。", "主推【798艺术区】免票免预约逛园+百米烟囱光影秀《同一秒》+火车头文字瀑布，散场有798—四惠跨年公交专线。", "若想看确定官方大屏+打铁花切【石景山游乐园】；怕零下吹风直接切【国贸云·酷/宝格丽高空Bar】！"] },
+          { t: "22:30–02:00", mealId: "m4" }
+        ],
+        nyePlans: {
+          A: { name: "方案A · 798艺术区（主推免票出片）", tag: "逛园0元免约 · 百米烟囱光影倒数", nav: "798艺术区中心广场", detail: "21:30全季打车30分钟到。中心广场《同一秒》光影秀+零点倒数、火车头广场巨幕文字瀑布+快闪酒吧。动力广场22:00功夫演唱会须「798攻略」免费约；第一车间20:00电音118元起(已剔除售罄79罐)。散场有「798—四惠」跨年专线。" },
+          B: { name: "方案B · 石景山游乐园（官方大屏+打铁花）", tag: "12/28实锤零点大屏 · 单人约139元", nav: "北京石景山游乐园", detail: "营业14:00–24:00(23:30停检)，摩天轮城堡变装秀+非遗打铁花+夜光花车，双人约229元(下单前核余票)。20:30出发，散场有「石景山游乐园—北京西站」跨年专线。西五环回程稍远。" },
+          C: { name: "方案C · 国贸高空Bar / 蓝港早看灯", tag: "怕冻情侣暖和精致 · 距全季15分钟", nav: "北京国贸大酒店云酷酒吧", detail: "① 电话订国贸云·酷(330m高空258元起含香槟)或宝格丽Bar(388元/位含香槟+乐队DJ倒数)；② 或19:00去蓝色港湾拍免费整点灯光秀(19/20/21点)，21:00前撤回王府井/国贸室内吃宵夜跨年。" }
+        }
+      },
+      d3: {
+        label: "D3 01/01", title: "周五元旦 · 天坛(已约) + 颐和园金光穿洞", stay: "住 · 全季(王府井西街9号)",
+        desc: "08:30起床避晨冻！上午北门进南门出轻刷天坛→南门吃神饭→下午打车直奔新建宫门拍金光穿洞。",
+        steps: [
+          { t: "09:15–11:15", h: "天坛北门进 → 祈年殿 → 回音壁 → 圜丘 → 南门出", brief: "全平路2公里不走回头路！上午顺光拍蓝瓦红墙绝美", nav: "天坛公园北门",
+            details: ["09:15 从全季打车 15 分钟直达【天坛北门】（进北门前北侧150米有必吃榜尹三豆汁，05:30开，想喝豆汁焦圈/门钉肉饼可顺路打卡）。", "北门进走3分钟直达祈年殿，接着一路向南：丹陛桥 → 皇穹宇(回音壁) → 圜丘 → 天坛南门出，总计1.5–2h零爬坡！", "注：元旦天坛祈年殿17:30亮灯与颐和园16:00金光穿洞隔25公里不可兼得，本轴优先全拿下双地标。"] },
+          { t: "11:20–13:00", mealId: "m5" },
+          { t: "13:05–14:05", h: "天坛南门直接打车赴「颐和园新建宫门」", brief: "元旦平峰45–60分钟，车上眯40分钟完美回血", nav: "颐和园新建宫门",
+            details: ["两地相距约25公里，强烈建议直接打车直达【颐和园新建宫门】门口。", "别坐地铁：需5转2转4号线且西苑站出来还得再走2公里，上午逛完天坛再折腾会太累。"] },
+          { t: "14:15–16:35", h: "新建宫门200m直达十七孔桥 · 拍金光穿洞", brief: "14:40前必过桥占南湖岛山坡位！16:00–16:25最亮", nav: "颐和园十七孔桥",
+            details: ["新建宫门左转走200米就是十七孔桥，全程走路不到2公里最省腿！", "小红书12/27实测：15:40开始泛浅金，16:00–16:25最亮，16:57日落；南湖岛15:40易限流，务必14:40前过桥！", "前排护栏13点就满，直接站【南湖岛东岸后排山坡高处】开手机2x–3x长焦越过人头一样封神（怕挤平替：佛香阁10元/长廊）。", "重要实况：截至12/28昆明湖冰场刚搭棚、岸边仍有活水，元旦大概率不开，严禁踏冰！"] },
+          { t: "16:45–18:30", mealId: "m6" }
+        ]
+      },
+      d4: {
+        label: "D4 01/02", title: "周六 · 故宫下午场 → 景山日落 → 首都T3返程", stay: "航班 · 国航 CA4166 (21:00)",
+        desc: "已锁故宫下午场+首都T3！早上睡到09:00退房寄箱→吃扎实早午→11:00准点进午门→17:10景山下山直奔T3。",
+        steps: [
+          { t: "09:45–10:40", mealId: "m7" },
+          { t: "10:40–15:15", h: "东华门免广场安检 → 11:00准点入故宫逛4h", brief: "行李寄全季前台！沿东筒子河走750m到午门只过1次安检", nav: "故宫博物院东华门",
+            details: ["09:30 全季退房把行李箱【寄放全季前台】！（不放故宫免费存包：因严禁含水/电脑/喷雾且17:00必须取回，会和16:58景山日落撞死）。", "吃完早午步行到故宫东华门（不进门、也别去太庙买票），沿东筒子河城墙外走约10分钟直达午门，免天安门广场预约与广场安检！", "故宫下午票11:00即可检票入馆！推荐4h中轴精华：午门→三大殿→后三宫→御花园→15:15提前出神武门（躲16:30清场潮）。宫内无暖气风极大、展厅禁自拍杆。"] },
+          { t: "15:15–15:45", mealId: "m8" },
+          { t: "15:45–17:10", h: "景山西门10分钟登顶看紫禁城日落(¥2)", brief: "西门台阶最短避南门大队！16:58日落，17:10准时下山", nav: "景山公园西门",
+            details: ["小红书12/23实测：绕到【景山西门】进园台阶最短约10分钟登顶。", "注：万春亭亭体内部目前封闭，但山顶观景台正常开放俯瞰紫禁城全景。", "16:30–17:05 日落最绝，【17:10 必须准时下山】确保赶机从容！"] },
+          { t: "17:10–19:00", h: "回全季取箱 → 赴首都机场 T3（CA4166 21:00）", brief: "最晚18:15离店！强推「打车去北新桥 + 首都机场线」", nav: "北新桥地铁站",
+            details: ["17:35 打车/骑车回到全季取箱；国航首都T3含20kg托运，截载时间起飞前40分钟（20:20），已预约值机，柜台参考 J01–J16。", "王牌省力法（推荐）：17:55 全季打车12分钟到【北新桥地铁站】(约¥18) → 坐首都机场线(¥25，20–25分钟第一站直达T3)，免2次地铁换乘拎箱又避开机场高速晚高峰！", "纯地铁备选：17:50 走去金鱼胡同(8号线)→东四换5号线→北新桥换机场线，全程约55分钟。注：当日留意CA4166动态(近期有取消5次记录)。"] },
+          { t: "19:00–20:15", mealId: "m9" }
+        ]
+      }
+    };
+    const CHECKLIST = [
+      "12/29 15:00 复测「多彩贵州航空」官方小程序能否值机；若仍锁死，12/30 06:50 到贵阳T2 B02–B08人工柜台抢连座",
+      "贵阳机场「T2走、T3回」(01/03 00:25落贵阳T3)，直接打车往返别把私家车停在T2",
+      "提前锁座：12/31 跨年正餐(王府海堂/四季民福/烤肉刘)提前电话或线上排号；确定 798/石景山/高空Bar",
+      "核对 01/01 天坛门票是否含「祈年殿+回音壁+圜丘」联票（若仅大门票须现场补票）",
+      "备齐防寒装备：12/31–01/02 寒潮4–5级北风，防风羽绒服+帽子+围巾+触屏手套+足贴/手机背暖宝宝",
+      "身份证原件随身带（环球刷脸、天坛、故宫午门安检、机场托运全部必验）",
+      "01/02 起飞前盯紧国航 CA4166 航旅纵横动态（近期25次准点，但有取消5次记录）"
+    ];
+
+    const SOURCES = [
+      "大众点评(北京站) + 高德地图 2026-12-28 实机联合核查：覆盖9顿饭共43家真正在营门店的精准可复制店名、点评/高德双评分、必吃榜标签、人均、距酒店/景区大门实测距离与真实营业时间。",
+      "小红书 2026-12-20～12-28 实测核验：跨年798/石景山/蓝港/王府井及欢乐谷22点闭园辟谣；颐和园12/27金光穿洞实拍时间与12/28昆明湖冰场未开放现场图；故宫东华门免安检与景山万春亭内部封闭实况。",
+      "航旅纵横实图锁定：去程 GY7101(贵阳T2 08:30 → 大兴PKX 11:10，B02-B08，20kg托运，限人工值机) ；返程 CA4166(首都T3 21:00 → 贵阳T3 +1 00:25，J区，20kg托运，20:20截载)。"
+    ];
+
+    const state = { nav: "trip", day: "d1", nye: "A", fDay: "all", fCat: "all", picks: {}, checks: {} };
+    try { state.picks = JSON.parse(localStorage.getItem("bj2027_picks") || "{}"); } catch {}
+    try { state.checks = JSON.parse(localStorage.getItem("bj2027_checks") || "{}"); } catch {}
+    const mealMap = Object.fromEntries(MEALS.map(m => [m.id, m]));
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function copyText(text, msg) {
+      const ok = () => showToast(msg || `已复制「${text}」，去大众点评粘贴搜店`);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(ok).catch(() => fallbackCopy(text, ok));
+      } else { fallbackCopy(text, ok); }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.style.cssText = "position:fixed;opacity:0;top:0;left:0";
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      try { document.execCommand("copy"); } catch {}
+      document.body.removeChild(ta); cb();
+    }
+
+    function openSheet(step) {
+      const body = document.getElementById("sheetBody");
+      body.innerHTML = `<div class="sheet-bar"></div>
+        <div class="time-txt" style="margin-bottom:4px">${step.t}</div>
+        <h3 class="sheet-h">${step.h}</h3>
+        <ul class="sheet-list">${step.details.map(x => `<li>${x}</li>`).join("")}</ul>
+        <div class="r-actions">
+          ${step.nav ? `<button class="btn btn-primary" id="sheetCopyNav">📍 复制打车/高德目的地：${step.nav}</button>` : ""}
+          <button class="btn" id="sheetClose" style="flex:0 0 76px">关闭</button>
+        </div>`;
+      document.getElementById("sheetMask").classList.add("open");
+      const cn = document.getElementById("sheetCopyNav");
+      if (cn) cn.onclick = () => copyText(step.nav, `已复制「${step.nav}」，去高德/滴滴粘贴导航`);
+      document.getElementById("sheetClose").onclick = closeSheet;
+    }
+    function closeSheet() { document.getElementById("sheetMask").classList.remove("open"); }
+
+    function exportWeChat() {
+      const lines = [
+        "【北京跨年 4天3晚 · 我们的菜单 & 行程】",
+        "去程：12/30 GY7101 08:30 贵阳T2→大兴PKX",
+        "返程：01/02 CA4166 21:00 首都T3→贵阳T3",
+        `12/31 跨年方案：${DAYS.d2.nyePlans[state.nye].name}`, ""
+      ];
+      MEALS.forEach(m => lines.push(`• ${m.slot}（${m.time}）：${state.picks[m.id] || "待定（手账内4-5家任选）"}`));
+      copyText(lines.join("\n"), "已复制整趟行程+已选菜单，直接发微信给女朋友拍板！");
+    }
+    function renderRCard(mealId, it, full) {
+      const isOn = state.picks[mealId] === it.n;
+      const hot = /必吃榜|第1/.test(it.tag) ? "bdg-hot" : "bdg-dp";
+      return `<article class="rcard ${isOn ? "picked" : ""} ${full ? "full" : ""}">
+        <div style="display:flex;flex-direction:column;gap:7px">
+          <div class="badges">
+            <span class="bdg ${hot}">${it.tag}</span>
+            <span class="bdg bdg-dp">点评 ${it.dp}</span>
+            <span class="bdg bdg-gd">高德 ${it.gd}</span>
+            <span class="bdg bdg-dist">${it.dist}</span>
+          </div>
+          <div class="r-top"><div class="r-name">${it.n}</div><div class="r-price">${it.p}</div></div>
+          <div class="r-open">⏰ ${it.open}</div>
+          <div class="r-dish"><b>必点：</b>${it.dish}</div>
+          <p class="r-note">${it.note}</p>
+        </div>
+        <div class="r-actions">
+          <button class="btn" data-copy="${it.n}">📋 复制店名</button>
+          <button class="btn ${isOn ? "btn-picked" : "btn-primary"}" data-pick="${mealId}" data-name="${it.n}">${isOn ? "✓ 已选这顿" : "选定这顿"}</button>
+        </div>
+      </article>`;
+    }
+
+    function renderTrip() {
+      const d = DAYS[state.day];
+      const segs = `<div class="seg-row">${Object.entries(DAYS).map(([k, v]) => `<button class="seg ${state.day === k ? "on" : ""}" data-day="${k}">${v.label}</button>`).join("")}</div>`;
+      const banner = `<section class="day-banner"><div class="day-banner-top"><h2 class="day-title">${d.title}</h2><span class="stay-tag">${d.stay}</span></div><p class="day-desc">${d.desc}</p></section>`;
+      const nodes = d.steps.map((s, idx) => {
+        if (s.mealId) {
+          const m = mealMap[s.mealId], pk = state.picks[s.mealId];
+          return `<div class="node"><span class="dot meal"></span><section class="meal-slot">
+            <div class="meal-head">
+              <div>
+                <div class="meal-time">${m.time} · ${m.slot}</div>
+                <div class="meal-h">${pk ? `✓ 已锁：${pk}` : `左右滑挑这家（${m.items.length}选1）`}</div>
+                <div class="meal-area">📍 ${m.area}</div>
+              </div>
+              <span class="swipe-hint">← 滑选 ${m.items.length} 家 →</span>
+            </div>
+            <div class="carousel">${m.items.map(it => renderRCard(m.id, it, false)).join("")}</div>
+          </section></div>`;
+        }
+        return `<div class="node"><span class="dot"></span><section class="step-card" data-step="${idx}">
+          <div class="step-meta"><span class="time-txt">${s.t}</span><span class="more-cue">攻略与导航 ›</span></div>
+          <h3 class="step-h">${s.h}</h3>
+          <p class="step-brief">${s.brief}</p>
+        </section></div>`;
+      }).join("");
+      let extra = "";
+      if (state.day === "d2") {
+        const p = d.nyePlans[state.nye];
+        extra = `<section class="panel"><div class="panel-h"><span>🎆 12/31 跨年夜方案一键切换</span></div>
+          <div class="seg-row" style="padding-bottom:10px">${["A","B","C"].map(k => `<button class="seg ${state.nye === k ? "on" : ""}" data-nye="${k}">${k === "A" ? "798免票(推)" : k === "B" ? "石景山大屏" : "高空Bar/蓝港"}</button>`).join("")}</div>
+          <div style="font-size:15px;font-weight:700;margin-bottom:4px">${p.name}</div>
+          <div style="font-size:12.5px;font-weight:700;color:var(--jade);margin-bottom:6px">${p.tag}</div>
+          <p style="font-size:13.5px;color:var(--ink-2);margin:0 0 12px">${p.detail}</p>
+          <button class="btn btn-primary" style="width:100%" data-navcopy="${p.nav}">📍 复制跨年打车/高德目的地：${p.nav}</button>
+        </section>`;
+      }
+      return segs + banner + nodes + extra;
+    }
+
+    function renderFoodHub() {
+      const days = [["all","全部9顿"],["d1","D1 12/30"],["d2","D2 12/31"],["d3","D3 01/01"],["d4","D4 01/02"]];
+      const cats = [["all","全部菜系"],["must","🏆必吃榜/4.6+"],["烤鸭","🦆烤鸭"],["铜锅","🍲炭火铜锅"],["炙子","🔥炙子烤肉"],["picked","✓只看已选"]];
+      const bar = `<section class="panel" style="padding:12px 14px">
+        <div class="seg-row">${days.map(([k,l]) => `<button class="seg ${state.fDay===k?"on":""}" data-fday="${k}">${l}</button>`).join("")}</div>
+        <div class="seg-row" style="padding-top:4px">${cats.map(([k,l]) => `<button class="seg ${state.fCat===k?"on":""}" data-fcat="${k}">${l}</button>`).join("")}</div>
+      </section>`;
+      const list = MEALS.filter(m => state.fDay === "all" || m.day === state.fDay).map(m => {
+        const items = m.items.filter(it => {
+          if (state.fCat === "must") return /必吃榜/.test(it.tag) || parseFloat(it.dp) >= 4.6;
+          if (state.fCat === "picked") return state.picks[m.id] === it.n;
+          if (state.fCat !== "all") return it.cat === state.fCat || (it.n + it.dish).includes(state.fCat);
+          return true;
+        });
+        if (!items.length) return "";
+        return `<section class="panel">
+          <div class="panel-h"><span>${m.slot} · ${m.time}</span><span class="swipe-hint">${items.length}家</span></div>
+          <div style="font-size:12.5px;color:var(--muted);margin:-4px 0 8px">📍 ${m.area}</div>
+          <div class="warn-box" style="margin-bottom:10px;padding:8px 10px;font-size:12.5px">💡 ${m.tip}</div>
+          <div style="display:flex;flex-direction:column;gap:10px">${items.map(it => renderRCard(m.id, it, true)).join("")}</div>
+        </section>`;
+      }).filter(Boolean).join("");
+      return bar + (list || `<section class="panel"><p style="margin:0;color:var(--muted);font-size:14px">当前筛选下暂无门店，点「全部菜系」查看全部 43 家实查门店。</p></section>`);
+    }
+
+    function renderCheck() {
+      return `<div class="warn-box"><b>✈️ 两个出行硬提醒：</b><br>1. 12/30 去程 GY7101 舱位限线上值机，务必 <b>06:50</b> 到贵阳 T2 <b>B02–B08 人工柜台</b>拿连座。<br>2. 贵阳机场 <b>T2 走、T3 回</b>（01/03 00:25 落 T3），直接打车往返别把私家车停 T2！</div>
+        <section class="panel"><div class="panel-h"><span>✅ 行前 & 路上打勾清单（自动保存）</span></div>
+          ${CHECKLIST.map((x, i) => `<label class="chk-item"><input type="checkbox" data-chk="${i}" ${state.checks[i] ? "checked" : ""} /><span class="${state.checks[i] ? "chk-done" : ""}">${x}</span></label>`).join("")}
+        </section>
+        <section class="panel"><div class="panel-h"><span>🔎 实机双平台核验台账</span></div>
+          <ul style="margin:0;padding-left:18px;font-size:13px;color:var(--ink-2)">${SOURCES.map(s => `<li style="margin-bottom:8px">${s}</li>`).join("")}</ul>
+        </section>`;
+    }
+
+    function render() {
+      const cnt = Object.values(state.picks).filter(Boolean).length;
+      document.getElementById("heroStat").textContent = `已选 ${cnt} / ${MEALS.length} 顿餐厅 · 点店名一键复制`;
+      document.querySelectorAll("[data-nav]").forEach(b => b.classList.toggle("on", b.dataset.nav === state.nav));
+      const v = document.getElementById("appView");
+      v.innerHTML = state.nav === "trip" ? renderTrip() : state.nav === "food" ? renderFoodHub() : renderCheck();
+    }
+
+    document.getElementById("exportBtn").onclick = exportWeChat;
+    document.getElementById("sheetMask").onclick = (e) => { if (e.target.id === "sheetMask") closeSheet(); };
+    document.querySelectorAll("[data-nav]").forEach(b => b.onclick = () => { state.nav = b.dataset.nav; render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+    document.getElementById("appView").onclick = (e) => {
+      const day = e.target.closest("[data-day]"); if (day) { state.day = day.dataset.day; render(); return; }
+      const nye = e.target.closest("[data-nye]"); if (nye) { state.nye = nye.dataset.nye; render(); return; }
+      const fd = e.target.closest("[data-fday]"); if (fd) { state.fDay = fd.dataset.fday; render(); return; }
+      const fc = e.target.closest("[data-fcat]"); if (fc) { state.fCat = fc.dataset.fcat; render(); return; }
+      const cp = e.target.closest("[data-copy]"); if (cp) { copyText(cp.dataset.copy); return; }
+      const nc = e.target.closest("[data-navcopy]"); if (nc) { copyText(nc.dataset.navcopy, `已复制「${nc.dataset.navcopy}」，去高德/滴滴粘贴打车`); return; }
+      const pk = e.target.closest("[data-pick]");
+      if (pk) {
+        const id = pk.dataset.pick, nm = pk.dataset.name;
+        state.picks[id] = state.picks[id] === nm ? "" : nm;
+        try { localStorage.setItem("bj2027_picks", JSON.stringify(state.picks)); } catch {}
+        showToast(state.picks[id] ? `已选定「${nm}」，同步进行程与菜单！` : "已取消本顿选择");
+        render(); return;
+      }
+      const st = e.target.closest("[data-step]");
+      if (st) { openSheet(DAYS[state.day].steps[Number(st.dataset.step)]); return; }
+    };
+    document.getElementById("appView").onchange = (e) => {
+      const ck = e.target.closest("[data-chk]");
+      if (ck) { state.checks[ck.dataset.chk] = ck.checked; try { localStorage.setItem("bj2027_checks", JSON.stringify(state.checks)); } catch {} render(); }
+    };
+    render();
+  </script>
+</body>
+</html>
+
